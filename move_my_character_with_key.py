@@ -29,20 +29,22 @@ def handle_events():
 
 
 running = True
+state = 0;
 x = 800 // 2
 frame = 0
 dir = 0
 
 # fill here
 while running:
-    clear_canvas()
-    tuk_ground.draw(TUK_WIDTH // 2, TUK_HEIGHT // 2)
-    character.clip_draw(frame*100, 100, 100, 100, x, 90)
-    update_canvas()
-    handle_events()
-    frame = (frame + 1) % 8
-    x += dir * 5
-    delay(0.05)
+    if state == 0: # 오른쪽 보고 가만히 있을때
+        clear_canvas()
+        tuk_ground.draw(TUK_WIDTH // 2, TUK_HEIGHT // 2)
+        character.clip_draw(frame*100, 300, 100, 100, x, 90)
+        update_canvas()
+        handle_events()
+        frame = (frame + 1) % 8
+        x += dir * 5
+        delay(0.05)
 
 close_canvas()
 
