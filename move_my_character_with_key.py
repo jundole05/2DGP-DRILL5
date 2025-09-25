@@ -45,6 +45,33 @@ while running:
         frame = (frame + 1) % 8
         x += dir * 5
         delay(0.05)
+    elif state == 1: # 왼쪽 보고 가만히 있을때
+        clear_canvas()
+        tuk_ground.draw(TUK_WIDTH // 2, TUK_HEIGHT // 2)
+        character.clip_draw(frame*100, 200, 100, 100, x, 90)
+        update_canvas()
+        handle_events()
+        frame = (frame + 1) % 8
+        x += dir * 5
+        delay(0.05)
+    elif state == 2: # 오른쪽으로 이동
+        clear_canvas()
+        tuk_ground.draw(TUK_WIDTH // 2, TUK_HEIGHT // 2)
+        character.clip_draw(frame*100, 100, 100, 100, x, 90)
+        update_canvas()
+        handle_events()
+        frame = (frame + 1) % 8
+        x += dir * 5
+        delay(0.05)
+    elif state == 3: # 왼쪽으로 이동
+        clear_canvas()
+        tuk_ground.draw(TUK_WIDTH // 2, TUK_HEIGHT // 2)
+        character.clip_draw(frame*100, 0, 100, 100, x, 90)
+        update_canvas()
+        handle_events()
+        frame = (frame + 1) % 8
+        x += dir * 5
+        delay(0.05)
 
 close_canvas()
 
