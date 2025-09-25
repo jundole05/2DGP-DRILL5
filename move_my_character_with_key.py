@@ -9,7 +9,7 @@ character = load_image('animation_sheet.png')
 
 
 def handle_events():
-    global running, dir, state
+    global running, dir, state, dir_y
     events = get_events()
     for event in events:
         if event.type == SDL_QUIT:
@@ -21,6 +21,12 @@ def handle_events():
             elif event.key == SDLK_LEFT:
                 state = 3
                 dir-= 1
+            elif event.key == SDLK_UP:
+                state = 2
+                dir_y += 1
+            elif event.key == SDLK_DOWN:
+                state = 3
+                dir_y -= 1
             elif event.key == SDLK_ESCAPE:
                 running = False
         elif event.type == SDL_KEYUP:
@@ -30,6 +36,12 @@ def handle_events():
             elif event.key == SDLK_LEFT:
                 state = 1
                 dir += 1
+            elif event.key == SDLK_UP:
+                state = 0
+                dir_y -= 1
+            elif event.key == SDLK_DOWN:
+                state = 1
+                dir_y += 1
 
 
 running = True
@@ -38,6 +50,7 @@ x = 1280 // 2
 y = 1024 // 2
 frame = 0
 dir = 0
+dir_y = 0
 
 # fill here
 while running:
@@ -49,6 +62,7 @@ while running:
         handle_events()
         frame = (frame + 1) % 8
         x += dir * 5
+        y += dir_y * 5
         delay(0.05)
     elif state == 1: # 왼쪽 보고 가만히 있을때
         clear_canvas()
@@ -58,6 +72,7 @@ while running:
         handle_events()
         frame = (frame + 1) % 8
         x += dir * 5
+        y += dir_y * 5
         delay(0.05)
     elif state == 2: # 오른쪽으로 이동
         clear_canvas()
@@ -67,6 +82,7 @@ while running:
         handle_events()
         frame = (frame + 1) % 8
         x += dir * 5
+        y += dir_y * 5
         delay(0.05)
     elif state == 3: # 왼쪽으로 이동
         clear_canvas()
@@ -76,6 +92,7 @@ while running:
         handle_events()
         frame = (frame + 1) % 8
         x += dir * 5
+        y += dir_y * 5
         delay(0.05)
 
 close_canvas()
