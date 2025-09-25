@@ -43,7 +43,6 @@ def handle_events():
                 state = 1
                 dir_y += 1
 
-
 running = True
 state = 0;
 x = 1280 // 2
