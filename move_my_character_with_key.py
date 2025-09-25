@@ -34,7 +34,8 @@ def handle_events():
 
 running = True
 state = 0;
-x = 800 // 2
+x = 1280 // 2
+y = 1024 // 2
 frame = 0
 dir = 0
 
@@ -43,7 +44,7 @@ while running:
     if state == 0: # 오른쪽 보고 가만히 있을때
         clear_canvas()
         tuk_ground.draw(TUK_WIDTH // 2, TUK_HEIGHT // 2)
-        character.clip_draw(frame*100, 300, 100, 100, x, 90)
+        character.clip_draw(frame*100, 300, 100, 100, x, y)
         update_canvas()
         handle_events()
         frame = (frame + 1) % 8
@@ -52,7 +53,7 @@ while running:
     elif state == 1: # 왼쪽 보고 가만히 있을때
         clear_canvas()
         tuk_ground.draw(TUK_WIDTH // 2, TUK_HEIGHT // 2)
-        character.clip_draw(frame*100, 200, 100, 100, x, 90)
+        character.clip_draw(frame*100, 200, 100, 100, x, y)
         update_canvas()
         handle_events()
         frame = (frame + 1) % 8
@@ -61,7 +62,7 @@ while running:
     elif state == 2: # 오른쪽으로 이동
         clear_canvas()
         tuk_ground.draw(TUK_WIDTH // 2, TUK_HEIGHT // 2)
-        character.clip_draw(frame*100, 100, 100, 100, x, 90)
+        character.clip_draw(frame*100, 100, 100, 100, x, y)
         update_canvas()
         handle_events()
         frame = (frame + 1) % 8
@@ -70,7 +71,7 @@ while running:
     elif state == 3: # 왼쪽으로 이동
         clear_canvas()
         tuk_ground.draw(TUK_WIDTH // 2, TUK_HEIGHT // 2)
-        character.clip_draw(frame*100, 0, 100, 100, x, 90)
+        character.clip_draw(frame*100, 0, 100, 100, x, y)
         update_canvas()
         handle_events()
         frame = (frame + 1) % 8
