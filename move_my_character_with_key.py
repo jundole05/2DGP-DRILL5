@@ -54,6 +54,14 @@ dir_y = 0
 
 # fill here
 while running:
+    if x < 50:
+        x = 50
+    elif x > TUK_WIDTH - 50:
+        x = TUK_WIDTH - 50
+    if y < 50:
+        y = 50
+    elif y > TUK_HEIGHT - 50:
+        y = TUK_HEIGHT - 50
     if state == 0: # 오른쪽 보고 가만히 있을때
         clear_canvas()
         tuk_ground.draw(TUK_WIDTH // 2, TUK_HEIGHT // 2)
