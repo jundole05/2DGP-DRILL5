@@ -1,8 +1,10 @@
 from pico2d import *
 
 
-open_canvas()
-grass = load_image('grass.png')
+
+TUK_WIDTH, TUK_HEIGHT = 1280, 1024
+open_canvas(TUK_WIDTH, TUK_HEIGHT)
+tuk_ground = load_image('TUK_GROUND.png')
 character = load_image('animation_sheet.png')
 
 
@@ -22,8 +24,8 @@ def handle_events():
         elif event.type == SDL_KEYUP:
             if event.key == SDLK_RIGHT:
                 dir-= 1
-        elif event.key == SDLK_LEFT:
-            dir += 1
+            elif event.key == SDLK_LEFT:
+                dir += 1
 
 
 running = True
@@ -34,7 +36,7 @@ dir = 0
 # fill here
 while running:
     clear_canvas()
-    grass.draw(400, 30)
+    tuk_ground.draw(TUK_WIDTH // 2, TUK_HEIGHT // 2)
     character.clip_draw(frame*100, 100, 100, 100, x, 90)
     update_canvas()
     handle_events()
